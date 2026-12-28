@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## 1.0.0 (2026-12-28)
+
+
+### Features
+
+* **examples:** add default (internal) and complete (external with TLS/ACL) LBaaS examples ([3dc73b8](https://github.com/terraform-magalu-cloud/terraform-mgc-lbaas/commit/3dc73b84ba52ceb2a771411e93b57a9144fe8467))
+* **lbaas:** implement Magalu Cloud LBaaS network module for provider >= 0.56.0 ([37ef8f3](https://github.com/terraform-magalu-cloud/terraform-mgc-lbaas/commit/37ef8f3b5f0805c8afb6bfe5ed1a49245190e45d))
+
 ## [1.0.0](https://github.com/terraform-magalu-cloud/terraform-mgc-lbaas/releases/tag/v1.0.0) (2026-12-28)
 
 ### Features
