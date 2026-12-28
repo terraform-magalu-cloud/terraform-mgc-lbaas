@@ -37,7 +37,7 @@ O **`terraform-mgc-lbaas`** foi desenvolvido para permitir que qualquer engenhei
   - Health checks HTTP/TCP com caminhos, portas, intervalos, thresholds e timeouts configuráveis.
   - Terminação de criptografia SSL/TLS em portas seguras (protocolo `tls` na porta 443).
   - Regras de controle de acesso (ACL) com ações `ALLOW` e `DENY` por CIDR e ethertype (`IPv4`/`IPv6`).
-- **Qualidade Garantida**: Integrado com pre-commit, validações tflint, framework de testes nativo do Terraform 1.6+ e automação de release com notificações no Telegram.
+- **Qualidade Garantida**: Integrado com pre-commit, validações tflint, framework de testes nativo do Terraform 1.6+ e automação de releases.
 
 ---
 

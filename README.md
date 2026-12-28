@@ -37,7 +37,7 @@ O **`terraform-mgc-lbaas`** foi desenvolvido para permitir que qualquer engenhei
   - Health checks HTTP/TCP com caminhos, portas, intervalos, thresholds e timeouts configuráveis.
   - Terminação de criptografia SSL/TLS em portas seguras (protocolo `tls` na porta 443).
   - Regras de controle de acesso (ACL) com ações `ALLOW` e `DENY` por CIDR e ethertype (`IPv4`/`IPv6`).
-- **Qualidade Garantida**: Integrado com pre-commit, validações tflint, framework de testes nativo do Terraform 1.6+ e automação de release com notificações no Telegram.
+- **Qualidade Garantida**: Integrado com pre-commit, validações tflint, framework de testes nativo do Terraform 1.6+ e automação de releases.
 
 ---
 
@@ -196,22 +196,6 @@ terraform test
 ```
 
 Consulte a pasta [`tests/`](tests/) para mais detalhes sobre os cenários cobertos.
-
----
-
-## 🤖 CI/CD & Notificações via Telegram
-
-O repositório está configurado com workflows automatizados no GitHub Actions:
-- **Pre-commit**: Executa formatação, linters e validações de esquema em todos os Pull Requests.
-- **Test**: Executa `terraform fmt`, `terraform validate` e `terraform test` em todas as alterações.
-- **Release**: Publicação automática baseada em [Conventional Commits](https://www.conventionalcommits.org/) utilizando `@semantic-release`.
-- **Telegram Notification**: Envia alertas formatados em HTML no Telegram com as notas de release e link do Terraform Registry (`.github/workflows/telegram.yaml`).
-- **Gemini Code Assist Review**: Revisão automatizada de Pull Requests com Gemini Code Assist (`.github/workflows/gemini-code-assist.yaml`).
-
-### Configuração das Secrets para Notificação Telegram
-No GitHub (`Settings > Secrets and variables > Actions`):
-- `TELEGRAM_TOKEN`: Token obtido via [@BotFather](https://t.me/BotFather).
-- `TELEGRAM_TO`: ID do chat ou canal para recebimento das notificações.
 
 ---
 
