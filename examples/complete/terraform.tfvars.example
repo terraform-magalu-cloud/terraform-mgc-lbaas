@@ -1,0 +1,4 @@
+api_key      = "seu-api-key-uuid-aqui"
+region       = "br-se1"
+vpc_id       = "vpc-01234567-89ab-cdef-0123-456789abcdef"
+public_ip_id = "pip-01234567-89ab-cdef-0123-456789abcdef"
