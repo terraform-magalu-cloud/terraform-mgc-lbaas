@@ -122,8 +122,24 @@ jobs:
                                           tag_obj = json.loads(tresp.read().decode("utf-8"))
                                           tag_sha = (tag_obj.get("object") or {}).get("sha", tag_sha)
                               if tag_sha != head_sha:
-                                  print(f"Skipping notification: latest release tag {tag} ({tag_sha[:7]}) does not match workflow_run head_sha ({head_sha[:7]}).")
-                                  should_notify = False
+                                  # Handle @semantic-release/git which commits CHANGELOG.md on top of head_sha and tags that commit
+                                  commit_url = f"{api_base}/repos/{repo}/git/commits/{tag_sha}"
+                                  creq = urllib.request.Request(commit_url)
+                                  if token:
+                                      creq.add_header("Authorization", f"Bearer {token}")
+                                  creq.add_header("Accept", "application/vnd.github+json")
+                                  creq.add_header("User-Agent", "GitHubActions-Telegram")
+                                  parent_shas = []
+                                  try:
+                                      with urllib.request.urlopen(creq, timeout=20) as cresp:
+                                          commit_obj = json.loads(cresp.read().decode("utf-8"))
+                                          parent_shas = [p.get("sha", "") for p in (commit_obj.get("parents") or [])]
+                                  except Exception as ce:
+                                      print(f"Warning: could not fetch tag commit parents: {ce}")
+
+                                  if head_sha not in parent_shas:
+                                      print(f"Skipping notification: latest release tag {tag} ({tag_sha[:7]}) does not match workflow_run head_sha ({head_sha[:7]}).")
+                                      should_notify = False
                   except Exception as e:
                       print(f"Warning: could not verify tag SHA for workflow_run: {e}")
 
