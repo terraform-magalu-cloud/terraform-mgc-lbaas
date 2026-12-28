@@ -15,7 +15,10 @@ on:
       - '**/*.md'
       - '!CHANGELOG.md'
 
-permissions: {}
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
 
 concurrency:
   group: release-${{ github.ref }}
@@ -49,4 +52,4 @@ jobs:
             @semantic-release/git@10.0.1
             conventional-changelog-conventionalcommits@7.0.2
         env:
-          GITHUB_TOKEN: ${{ secrets.SEMANTIC_RELEASE_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
