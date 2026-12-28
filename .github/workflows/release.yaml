@@ -14,6 +14,12 @@ on:
       - '**/*.json'
       - '**/*.md'
 
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   release:
     name: Semantic Release
