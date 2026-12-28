@@ -18,6 +18,7 @@ jobs:
   assign-reviewer:
     name: Request Gemini Code Assist as Reviewer
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     if: github.event_name == 'pull_request' && github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository
     permissions:
       contents: read
@@ -59,7 +60,8 @@ jobs:
   automated-review:
     name: Gemini Automated Code Review
     runs-on: ubuntu-latest
-    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+    timeout-minutes: 10
+    if: github.event_name != 'pull_request' || (github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository)
     permissions:
       contents: read
       pull-requests: write
@@ -116,7 +118,7 @@ jobs:
           changed_files = []
           target_files = [
               "*.tf", "*.hcl", "*.tftest.hcl", "*.yml", "*.yaml", "*.json", "*.md", "Makefile", "*.sh",
-              ":!*.tfvars*", ":!*.tfstate*", ":!*secret*",
+              ":!*.tfvars*", ":!*.tfstate*", ":!*secret*", ":!*plan*.json", ":!*credentials*", ":!*.pem", ":!*.key",
           ]
 
           def http_json(url, method="GET", headers=None, payload=None, timeout=30):
